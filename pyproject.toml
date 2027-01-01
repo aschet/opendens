@@ -1,0 +1,136 @@
+# SPDX-FileCopyrightText: 2026 Thomas Ascher <thomas.ascher@gmx.at>
+#
+# SPDX-License-Identifier: MIT
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "opendensity"
+dynamic = ["version"]
+description = "Python library and command-line tool for the EasyDens Gen. 2 density meter"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [{ name = "Thomas Ascher", email = "thomas.ascher@gmx.at" }]
+keywords = [
+    "bluetooth-low-energy",
+    "brewing",
+    "density-meter",
+    "easydens",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+dependencies = ["bleak>=3.1", "cryptography"]
+
+[project.urls]
+Homepage = "https://github.com/aschet/opendensity"
+Documentation = "https://aschet.github.io/opendensity/"
+Source = "https://github.com/aschet/opendensity"
+Issues = "https://github.com/aschet/opendensity/issues"
+Changelog = "https://github.com/aschet/opendensity/releases"
+
+[project.scripts]
+opendensity = "opendensity.cli:main"
+
+[dependency-groups]
+dev = [
+    "bandit[toml]>=1.7.6",
+    "build>=1.2",
+    "mypy>=1.10",
+    "pip-audit>=2.7",
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "reuse>=5.0",
+    "ruff>=0.8",
+    "twine>=7.0",
+    "vulture>=2.11",
+]
+docs = ["furo>=2024.8", "myst-parser>=4.0", "sphinx>=8.0", "sphinx-argparse>=0.5"]
+
+[tool.hatch.version]
+path = "src/opendensity/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    ".pre-commit-config.yaml",
+    "LICENSE",
+    "LICENSES",
+    "README.md",
+    "REUSE.toml",
+    "docs",
+    "examples",
+    "src",
+    "tests",
+]
+exclude = ["docs/_build"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opendensity"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests", "src"]
+pythonpath = ["tests"]
+addopts = [
+    "--doctest-modules",
+    "--strict-markers",
+    "--strict-config",
+    "--import-mode=importlib",
+    "--cov=opendensity",
+    "--cov-report=term-missing",
+    "--cov-fail-under=75",
+]
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+mypy_path = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF", "D", "PT", "ERA", "S"]
+allowed-confusables = ["α", "γ", "ρ", "–"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "pep257"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D100", "D101", "D102", "D103", "S101"]
+# The only subprocess runs this interpreter with constant arguments.
+"tests/test_cli.py" = ["S603"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.vulture]
+paths = ["src"]
+min_confidence = 80
+
+[tool.bandit]
+exclude_dirs = ["tests"]
+
+[tool.check-manifest]
+ignore = [".gitattributes", ".github", ".github/**"]
