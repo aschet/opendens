@@ -36,9 +36,6 @@ BATTERY_LEVEL = "00002a19-0000-1000-8000-00805f9b34fb"
 
 FRAME_HEADER = 0x80
 STATUS_BUSY = 4
-# Status with which the device can reply to Set LED Brightness and Set Standby Time. The
-# corresponding read command returns the new value.
-STATUS_SETTING = 6
 SERIAL_LENGTH = 8
 FLOAT_LENGTH = 4
 
@@ -53,9 +50,6 @@ class Command(IntEnum):
     READ_LED = 0x0F
     READ_STANDBY = 0x10
     READ_ADJUSTMENT = 0x11
-
-
-_SETTINGS = (Command.SET_LED, Command.SET_STANDBY)
 
 
 def _invalid(problem: str) -> ProtocolError:
@@ -116,7 +110,7 @@ def check_reply(plaintext: bytes, minimum_length: int) -> bytes:
     if len(plaintext) < 2:
         raise _invalid("reply without status")
     command, status = plaintext[0], plaintext[1]
-    if status != 0 and not (status == STATUS_SETTING and command in _SETTINGS):
+    if status != 0:
         failure = DeviceBusyError if status == STATUS_BUSY else CommandError
         raise failure(command, status)
     if len(plaintext) < minimum_length:

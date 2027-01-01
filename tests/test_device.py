@@ -606,16 +606,3 @@ def test_connection_lost_while_being_established(easydens: FakeDevice) -> None:
             assert await device.standby() == 300
 
     run(scenario())
-
-
-def test_settings_reported_with_status_6(easydens: FakeDevice) -> None:
-    # The read command returns the new value although the write is answered with this status.
-    easydens.statuses = {0x05: 6, 0x09: 6}
-
-    async def scenario() -> None:
-        async with await opendensity.find() as device:
-            await device.set_led(opendensity.LedBrightness.HIGH)
-            await device.set_standby(600)
-
-    run(scenario())
-    assert (easydens.led, easydens.standby) == (99, 600)

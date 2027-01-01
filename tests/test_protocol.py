@@ -108,7 +108,7 @@ def test_busy_device() -> None:
     assert (caught.value.command, caught.value.status) == (0x05, 4)
 
 
-@pytest.mark.parametrize("status", [2, 5, 6, 200])
+@pytest.mark.parametrize("status", [2, 5, 7, 200])
 def test_undefined_status(status: int) -> None:
     assert CommandError(1, status).meaning == "Undefined status"
 
@@ -119,7 +119,7 @@ def test_short_reply(plaintext: bytes, minimum: int) -> None:
         protocol.check_reply(plaintext, minimum)
 
 
-@pytest.mark.parametrize("command", [0x05, 0x09])
-def test_status_of_a_written_setting(command: int) -> None:
-    plaintext = bytes([command, 6])
-    assert protocol.check_reply(plaintext, 2) == plaintext
+@pytest.mark.parametrize("command", [0x05, 0x08, 0x09, 0x0A])
+def test_status_of_a_failed_command(command: int) -> None:
+    with pytest.raises(CommandError, match="command failed"):
+        protocol.check_reply(bytes([command, 6]), 2)

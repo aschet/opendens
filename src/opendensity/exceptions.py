@@ -27,6 +27,7 @@ _STATUS_MEANINGS = {
     1: "Unknown command",
     3: "Wrong data format",
     4: "Device busy",
+    6: "Command failed",
 }
 
 
@@ -86,8 +87,8 @@ class AdjustmentMismatchError(OpenDensityError):
 class CommandError(OpenDensityError):
     """The device reports that a command was not executed.
 
-    Status codes: 1 unknown command, 3 wrong data format, 4 device busy. The meaning of further
-    values reported by the device is undefined.
+    Status codes: 1 unknown command, 3 wrong data format, 4 device busy, 6 command failed. The
+    meaning of further values reported by the device is undefined.
 
     Attributes:
         command: Command code.
