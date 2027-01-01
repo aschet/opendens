@@ -7,7 +7,7 @@ opendensity is a Python library and command-line tool that operates the [EasyDen
 
 opendensity is not published, endorsed or supported by Anton Paar GmbH. The names Anton Paar and EasyDens belong to their respective owners and are used only to identify the product.
 
-The Bluetooth protocol is implemented according to the [EasyDens Gen. 2 Bluetooth Protocol Specification, version 1.0.0](https://github.com/aschet/ed-gen2-protocol/blob/v1.0.0/PROTOCOL.md).
+The communication with the device follows the independently written [EasyDens Gen. 2 Bluetooth Protocol Specification, version 1.0.0](https://github.com/aschet/ed-gen2-protocol/blob/v1.0.0/PROTOCOL.md). The measurement modes are defined by opendensity and do not correspond to those of the manufacturer's application, so measurement results can differ.
 
 ## Installation
 

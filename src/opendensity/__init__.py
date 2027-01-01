@@ -36,7 +36,7 @@ from opendensity.exceptions import (
 from opendensity.modes import FastMode, MeasurementMode, PreciseMode
 from opendensity.streams import read_result
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "Adjustment",
